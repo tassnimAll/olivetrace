@@ -1,0 +1,386 @@
+{
+  "date_entrainement": "2026-12-04 22:26",
+  "version_sklearn": "1.9.1",
+  "version_python": "3.13.18",
+  "duree_secondes": 19.5,
+  "echantillons": 572,
+  "variables": [
+    "palmitic",
+    "palmitoleic",
+    "stearic",
+    "oleic",
+    "linoleic",
+    "linolenic",
+    "arachidic",
+    "eicosenoic"
+  ],
+  "plages": {
+    "palmitic": {
+      "min": 6.1,
+      "max": 17.53
+    },
+    "palmitoleic": {
+      "min": 0.15,
+      "max": 2.8
+    },
+    "stearic": {
+      "min": 1.52,
+      "max": 3.75
+    },
+    "oleic": {
+      "min": 63.0,
+      "max": 84.1
+    },
+    "linoleic": {
+      "min": 4.48,
+      "max": 14.7
+    },
+    "linolenic": {
+      "min": 0.0,
+      "max": 0.74
+    },
+    "arachidic": {
+      "min": 0.0,
+      "max": 1.05
+    },
+    "eicosenoic": {
+      "min": 0.01,
+      "max": 0.58
+    }
+  },
+  "modele_retenu": "Analyse discriminante quadratique (QDA)",
+  "parametres": {
+    "covariance_estimator": null,
+    "priors": null,
+    "reg_param": 0.01,
+    "shrinkage": null,
+    "solver": "svd",
+    "store_covariance": false,
+    "tol": 0.0001
+  },
+  "pretraitement": "Standardisation (StandardScaler) intégrée au pipeline",
+  "validation_comparaison": "Validation croisée stratifiée répétée (5 plis × 3 répétitions)",
+  "validation_detaillee": "Prédictions hors échantillon par validation croisée stratifiée à 10 plis",
+  "validation_bootstrap": "Bootstrap out-of-bag (200 tirages), intervalle de confiance à 95 %",
+  "critere_selection": "F1 macro le plus élevé sur les 9 zones de production",
+  "comparaison": [
+    {
+      "cible": "region",
+      "modele": "Analyse discriminante quadratique (QDA)",
+      "f1_macro": 1.0,
+      "f1_ecart_type": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "cible": "region",
+      "modele": "SVM à noyau RBF",
+      "f1_macro": 1.0,
+      "f1_ecart_type": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "cible": "region",
+      "modele": "Régression logistique",
+      "f1_macro": 0.9994607231473115,
+      "f1_ecart_type": 0.002017789219378104,
+      "accuracy": 0.9994152046783625
+    },
+    {
+      "cible": "region",
+      "modele": "Extra Trees",
+      "f1_macro": 1.0,
+      "f1_ecart_type": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "cible": "region",
+      "modele": "Random Forest",
+      "f1_macro": 1.0,
+      "f1_ecart_type": 0.0,
+      "accuracy": 1.0
+    },
+    {
+      "cible": "zone",
+      "modele": "Analyse discriminante quadratique (QDA)",
+      "f1_macro": 0.9567870212913839,
+      "f1_ecart_type": 0.01662466972558553,
+      "accuracy": 0.9673684210526315
+    },
+    {
+      "cible": "zone",
+      "modele": "SVM à noyau RBF",
+      "f1_macro": 0.9491298959676892,
+      "f1_ecart_type": 0.021385805934938624,
+      "accuracy": 0.9615357233663868
+    },
+    {
+      "cible": "zone",
+      "modele": "Régression logistique",
+      "f1_macro": 0.9337567224925751,
+      "f1_ecart_type": 0.02531562277683855,
+      "accuracy": 0.9522196796338672
+    },
+    {
+      "cible": "zone",
+      "modele": "Extra Trees",
+      "f1_macro": 0.9444602331024378,
+      "f1_ecart_type": 0.01962810824703773,
+      "accuracy": 0.9592168827866769
+    },
+    {
+      "cible": "zone",
+      "modele": "Random Forest",
+      "f1_macro": 0.9322662792535379,
+      "f1_ecart_type": 0.029727387697649193,
+      "accuracy": 0.9516196287821
+    }
+  ],
+  "metriques": {
+    "region": {
+      "accuracy": 1.0,
+      "accuracy_equilibree": 1.0,
+      "f1_macro": 1.0,
+      "kappa": 1.0,
+      "erreurs": 0,
+      "classes": [
+        "Southern Italy",
+        "Sardinia",
+        "Northern Italy"
+      ],
+      "matrice_confusion": [
+        [
+          323,
+          0,
+          0
+        ],
+        [
+          0,
+          98,
+          0
+        ],
+        [
+          0,
+          0,
+          151
+        ]
+      ],
+      "par_classe": {
+        "Southern Italy": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "effectif": 323
+        },
+        "Sardinia": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "effectif": 98
+        },
+        "Northern Italy": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "effectif": 151
+        }
+      },
+      "bootstrap": {
+        "moyenne": 0.9995550910063464,
+        "ic95_bas": 0.9936709282753531,
+        "ic95_haut": 1.0,
+        "tirages": 200
+      }
+    },
+    "zone": {
+      "accuracy": 0.972027972027972,
+      "accuracy_equilibree": 0.9595620794164483,
+      "f1_macro": 0.9636248954718406,
+      "kappa": 0.9656627884727219,
+      "erreurs": 16,
+      "classes": [
+        "North-Apulia",
+        "Calabria",
+        "South-Apulia",
+        "Sicily",
+        "Inland-Sardinia",
+        "Coast-Sardinia",
+        "Umbria",
+        "East-Liguria",
+        "West-Liguria"
+      ],
+      "matrice_confusion": [
+        [
+          22,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          55,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          202,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          65,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          33,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          51,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          49,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          49
+        ]
+      ],
+      "par_classe": {
+        "North-Apulia": {
+          "precision": 1.0,
+          "rappel": 0.88,
+          "f1": 0.9361702127659575,
+          "effectif": 25
+        },
+        "Calabria": {
+          "precision": 0.9482758620689655,
+          "rappel": 0.9821428571428571,
+          "f1": 0.9649122807017544,
+          "effectif": 56
+        },
+        "South-Apulia": {
+          "precision": 0.9758454106280193,
+          "rappel": 0.9805825242718447,
+          "f1": 0.9782082324455206,
+          "effectif": 206
+        },
+        "Sicily": {
+          "precision": 0.8333333333333334,
+          "rappel": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "effectif": 36
+        },
+        "Inland-Sardinia": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "effectif": 65
+        },
+        "Coast-Sardinia": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "effectif": 33
+        },
+        "Umbria": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "effectif": 51
+        },
+        "East-Liguria": {
+          "precision": 0.98,
+          "rappel": 0.98,
+          "f1": 0.98,
+          "effectif": 50
+        },
+        "West-Liguria": {
+          "precision": 0.98,
+          "rappel": 0.98,
+          "f1": 0.98,
+          "effectif": 50
+        }
+      },
+      "bootstrap": {
+        "moyenne": 0.9409222666944028,
+        "ic95_bas": 0.9024567304797302,
+        "ic95_haut": 0.9731137291254566,
+        "tirages": 200
+      }
+    }
+  },
+  "variance_pca": [
+    0.4651762510929992,
+    0.2207246900499953,
+    0.12704442936054364,
+    0.09911235401317477,
+    0.041727208334141945,
+    0.031102333277645083,
+    0.014852513589538631,
+    0.00026022028196146565
+  ]
+}
