@@ -20,6 +20,7 @@ pages = {
         st.Page("pages/2_Data_Exploration.py", title="Données & exploration", icon=":material/database:"),
         st.Page("pages/3_Data_Analysis.py", title="Analyses", icon=":material/monitoring:"),
         st.Page("pages/4_Multivariate_Analysis.py", title="Analyse multivariée", icon=":material/scatter_plot:"),
+        st.Page("pages/9_Natural_Profiles.py", title="Profils naturels", icon=":material/hub:"),
         st.Page("pages/8_Origin_Atlas.py", title="Référentiel des origines", icon=":material/menu_book:"),
     ],
     "Identifier": [

@@ -541,3 +541,47 @@ def verdict_donut(verdicts):
                            textinfo="value+percent", hovertemplate="%{label} : %{value}<extra></extra>"))
     fig.update_layout(annotations=[dict(text=f"{int(c.sum())}<br>contrôles", showarrow=False, font=dict(size=14, color=GRIS))])
     return finish(fig, "Résultat des contrôles", legende_bas=True)
+
+
+# ----------------------------------------------------------------------------- profils naturels (regroupement)
+def clustering_scan(scan, methode):
+    s = scan[scan["methode"] == methode]
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=s["k"], y=s["silhouette"], mode="lines+markers", name="Netteté des groupes",
+                             line=dict(color=OLIVE, width=3)))
+    fig.add_trace(go.Scatter(x=s["k"], y=s["accord_zone"], mode="lines+markers", name="Accord avec les zones",
+                             line=dict(color=OR, width=3, dash="dash")))
+    fig.add_trace(go.Scatter(x=s["k"], y=s["accord_region"], mode="lines+markers", name="Accord avec les régions",
+                             line=dict(color="#5B7F95", width=3, dash="dot")))
+    fig.update_xaxes(title="Nombre de groupes", dtick=1)
+    fig.update_yaxes(title="Score (0 à 1)", range=[0, 1])
+    return finish(fig, "Qualité du regroupement selon le nombre de groupes", legende_bas=True)
+
+
+def clusters_pca(coords, groupes, variance=None):
+    lab = pd.Series([f"Groupe {g}" for g in groupes])
+    ordre = [f"Groupe {g}" for g in sorted(set(groupes))]
+    fig = px.scatter(x=coords[:, 0], y=coords[:, 1], color=lab, category_orders={"color": ordre},
+                     color_discrete_sequence=SEQUENCE, opacity=0.8,
+                     labels={"color": "Groupe", "x": "CP1", "y": "CP2"})
+    fig.update_traces(marker=dict(size=7, line=dict(width=0.4, color=BLANC)))
+    t = lambda i: f"CP{i + 1}" + (f" ({variance[i] * 100:.1f} %)".replace(".", ",") if variance is not None else "")
+    fig.update_xaxes(title=t(0))
+    fig.update_yaxes(title=t(1))
+    return finish(fig, "Groupes formés automatiquement", legende_bas=True)
+
+
+def clusters_composition(table):
+    fig = px.imshow(table.values, x=list(table.columns), y=list(table.index), text_auto=True,
+                    color_continuous_scale=[[0, BLANC], [0.5, SAUGE], [1, OLIVE_DARK]], aspect="auto")
+    fig.update_layout(coloraxis_showscale=False)
+    fig.update_xaxes(side="top", title="")
+    return finish(fig, "Répartition des zones de production dans chaque groupe")
+
+
+def clusters_profiles(prof):
+    fig = px.imshow(prof.values.round(2), x=[feature_label(f) for f in prof.columns], y=list(prof.index),
+                    text_auto=True, color_continuous_scale=[[0, "#5B7F95"], [0.5, BLANC], [1, ROUGE]],
+                    zmin=-2.5, zmax=2.5, aspect="auto")
+    fig.update_layout(coloraxis_colorbar=dict(title="écart"))
+    return finish(fig, "Signature chimique de chaque groupe (écart à la moyenne, en écarts-types)")

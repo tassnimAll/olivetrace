@@ -26,6 +26,7 @@ Le menu est organisé en quatre rubriques.
 | Explorer | Données & exploration | Tableau filtrable, export CSV, statistiques descriptives, histogrammes, boxplots, nuages 2D/3D, corrélations, comparaison des régions, coordonnées parallèles |
 | Explorer | Analyses | Qualité des données et tests statistiques (Shapiro-Wilk, ANOVA, Kruskal-Wallis, η², corrélations) |
 | Explorer | Analyse multivariée | PCA : variance, projection avec ellipses, cercle des corrélations, biplot, vue 3D, comparaison des groupes |
+| Explorer | Profils naturels | Regroupement automatique des échantillons sans leur origine (K-means, hiérarchique de Ward), netteté (silhouette), accord avec les zones et régions (indice de Rand ajusté), signature chimique des groupes |
 | Explorer | Référentiel des origines | Fiche de chaque zone : signature chimique, plages de référence, zones les plus proches, confusions du modèle, export |
 | Identifier | Identification intelligente | Échantillon ou fichier : probabilités, confiance, **typicité** (détection des profils hors référentiel), **explication acide par acide**, **simulateur**, rapport PDF |
 | Identifier | Contrôle de conformité | Vérification de l'**origine déclarée** (échantillon ou lot) : verdict Conforme / À vérifier / Non conforme / Hors référentiel, justification, rapport PDF |
@@ -59,6 +60,7 @@ OliveTrace/
 │   ├── visualization.py        Graphiques Plotly
 │   ├── prediction.py           Chargement des modèles et prédiction
 │   ├── insights.py             Typicité, explication, conformité, simulateur
+│   ├── clustering.py           Regroupement non supervisé (K-means, Ward) et comparaison aux origines
 │   ├── export.py               Exports CSV et rapports PDF
 │   └── ui.py                   Éléments d'interface et cache
 ├── styles/custom.css

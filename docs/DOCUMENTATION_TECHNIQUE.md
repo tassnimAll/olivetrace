@@ -100,3 +100,11 @@ découpage aléatoire ; l'écart reste dans l'intervalle de confiance.
 - La QDA nécessite au moins 9 échantillons par zone pour être réentraînée.
 - L'historique des analyses est stocké localement (`data/predictions_log.csv`) : il n'y a pas de gestion
   multi-utilisateur ni d'authentification.
+
+
+## Approche non supervisée (`utils/clustering.py`, page « Profils naturels »)
+
+- Variables : les 8 acides gras standardisés ; l'origine n'est **pas** utilisée pour former les groupes.
+- Méthodes : K-means (20 initialisations, graine 42) et classification hiérarchique de Ward, de 2 à 10 groupes.
+- Indicateurs : score de silhouette (netteté) et indice de Rand ajusté (accord avec les régions et les zones).
+- Résultats de référence : meilleure silhouette K-means pour 5 groupes (0,39) ; meilleur accord avec les zones pour Ward à 7 groupes (0,84) ; à 9 groupes l'accord retombe vers 0,6. Les deux zones de Sardaigne sont réunies, Calabre et Sicile se mélangent : le clustering confirme la structure géographique mais ne remplace pas le modèle supervisé.
